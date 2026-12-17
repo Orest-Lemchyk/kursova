@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=LR; nodesep=0.5; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", fontname="Liberation Serif", fontsize=13];
+  edge [fontname="Liberation Serif", fontsize=11];
+  subgraph cluster_sim { label="Симуляційне середовище"; fontname="Liberation Serif"; style=dashed;
+    gz [label="Gazebo Harmonic\nсвіт maze.sdf\n2D LiDAR"]; sitl [label="ArduPilot SITL\n(ArduCopter)"]; }
+  dds [label="micro-ROS агент\n(DDS)"]; bridge [label="ros_gz_bridge"];
+  slam [label="Картографування\nslam_toolbox"];
+  subgraph cluster_mission { label="Вузол mission_node"; fontname="Liberation Serif"; style=solid;
+    mm [label="Менеджер місії\n(скінченний автомат)"]; pl [label="Планувальник A*\nplanner.py"];
+    fol [label="Виконання маршруту\nfollower.py"]; saf [label="Монітор безпеки"]; log [label="Журнал і метрики\nmetrics.py"]; }
+  res [label="results/*.json\nanalyze.py", shape=note];
+  gz -> sitl [label="FDM"]; gz -> bridge [label="LiDAR, поза"];
+  sitl -> dds [dir=both]; dds -> mm [label="/ap/v1/status,\nсервіси", dir=both];
+  bridge -> slam [label="/scan, /tf"]; slam -> mm [label="/map"]; bridge -> mm [label="/odometry, /scan"];
+  mm -> pl; pl -> fol; mm -> saf; mm -> log; fol -> dds [label="/ap/v1/cmd_vel"]; log -> res;
+}

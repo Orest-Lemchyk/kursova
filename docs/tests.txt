@@ -1,0 +1,12 @@
+...................                                                      [100%]
+19 passed in 0.06s
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+uav_mission/__init__.py         0      0   100%
+uav_mission/follower.py        44      1    98%   13
+uav_mission/grid.py            73      3    96%   22-24
+uav_mission/metrics.py         41      0   100%
+uav_mission/path_tools.py      40      0   100%
+uav_mission/planner.py         50      1    98%   20
+---------------------------------------------------------
+TOTAL                         248      5    98%

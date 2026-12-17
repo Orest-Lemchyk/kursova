@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=1.1;
+  node [fontname="Liberation Serif", fontsize=13];
+  edge [fontname="Liberation Mono", fontsize=10];
+  node [shape=ellipse, style=filled, fillcolor="#eef3fb"];
+  bridge [label="/ros_gz_bridge"]; agent [label="/micro_ros_agent\n(ArduPilot DDS)"];
+  slam [label="/slam_toolbox"]; mission [label="/mission_node", fillcolor="#fde9c9"];
+  node [shape=box, style="rounded", fillcolor=white];
+  scan [label="/scan\nLaserScan"]; odom [label="/odometry\nOdometry"]; tf [label="/tf\nTFMessage"];
+  map [label="/map\nOccupancyGrid"]; status [label="/ap/v1/status\nStatus"]; cmd [label="/ap/v1/cmd_vel\nTwistStamped"];
+  path [label="/planned_path\nPath"];
+  srv [label="сервіси:\n/ap/v1/prearm_check\n/ap/v1/mode_switch\n/ap/v1/arm_motors\n/ap/v1/experimental/takeoff", shape=box, style="rounded,dashed"];
+  bridge -> scan; bridge -> odom; bridge -> tf;
+  scan -> slam; tf -> slam; slam -> map;
+  scan -> mission; odom -> mission; map -> mission; agent -> status; status -> mission;
+  mission -> cmd; cmd -> agent; mission -> path; mission -> srv [dir=both, style=dashed]; srv -> agent [dir=both, style=dashed];
+}
